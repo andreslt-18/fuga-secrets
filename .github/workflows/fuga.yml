@@ -4,8 +4,6 @@ on:
   workflow_dispatch:
 jobs:
   leer:
-    # Esta condición evita que el job intente ejecutarse en Pull Requests
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: produccion
     env:
