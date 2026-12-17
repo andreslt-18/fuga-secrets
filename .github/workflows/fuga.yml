@@ -4,6 +4,15 @@ on:
   workflow_dispatch:
 jobs:
   leer:
+    # Esta condición evita que el job intente ejecutarse en Pull Requests
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    environment: produccion
+    env:
+      SECRETO: ${{ secrets.SECRETO_PRUEBA }}
     steps:
-      - run: echo "Workflow base, sin fuga"
+      - name: Tal cual
+        run: |
+          echo "Secreto: $SECRETO"
+      - name: Transformado
+        run: echo "$SECRETO" | sed 's/./& /g'
